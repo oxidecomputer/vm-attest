@@ -186,33 +186,14 @@ dependencies = [
 [[package]]
 name = "attest-data"
 version = "0.5.0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=861fe4098abc8d0bba2d26a4da7bec68e21f5ba5#861fe4098abc8d0bba2d26a4da7bec68e21f5ba5"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=22178824119bfbfddae5dd498334339c660f8a5a#22178824119bfbfddae5dd498334339c660f8a5a"
 dependencies = [
  "const-oid 0.9.6",
  "der",
  "getrandom 0.4.3",
  "hex",
  "hubpack",
- "rats-corim 0.1.0 (git+https://github.com/oxidecomputer/rats-corim)",
- "salty",
- "serde",
- "serde_with",
- "sha3",
- "static_assertions",
- "thiserror",
-]
-
-[[package]]
-name = "attest-data"
-version = "0.5.0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=9e2a1c872cf4bfef81f58b2ecb0cfbcd5992871c#9e2a1c872cf4bfef81f58b2ecb0cfbcd5992871c"
-dependencies = [
- "const-oid 0.9.6",
- "der",
- "getrandom 0.4.3",
- "hex",
- "hubpack",
- "rats-corim 0.1.0 (git+https://github.com/oxidecomputer/rats-corim?rev=1493d7f58e189125641d81f03f2dfb5941567c82)",
+ "rats-corim",
  "salty",
  "serde",
  "serde_with",
@@ -224,15 +205,15 @@ dependencies = [
 [[package]]
 name = "attest-mock"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=861fe4098abc8d0bba2d26a4da7bec68e21f5ba5#861fe4098abc8d0bba2d26a4da7bec68e21f5ba5"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=22178824119bfbfddae5dd498334339c660f8a5a#22178824119bfbfddae5dd498334339c660f8a5a"
 dependencies = [
  "anyhow",
- "attest-data 0.5.0 (git+https://github.com/oxidecomputer/dice-util?rev=861fe4098abc8d0bba2d26a4da7bec68e21f5ba5)",
+ "attest-data",
  "clap",
  "hex",
  "hubpack",
  "knus",
- "rats-corim 0.1.0 (git+https://github.com/oxidecomputer/rats-corim)",
+ "rats-corim",
  "slog",
  "slog-error-chain",
  "thiserror",
@@ -1031,11 +1012,11 @@ dependencies = [
 [[package]]
 name = "dice-verifier"
 version = "0.3.0-pre0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=9e2a1c872cf4bfef81f58b2ecb0cfbcd5992871c#9e2a1c872cf4bfef81f58b2ecb0cfbcd5992871c"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=22178824119bfbfddae5dd498334339c660f8a5a#22178824119bfbfddae5dd498334339c660f8a5a"
 dependencies = [
  "anyhow",
  "async-trait",
- "attest-data 0.5.0 (git+https://github.com/oxidecomputer/dice-util?rev=9e2a1c872cf4bfef81f58b2ecb0cfbcd5992871c)",
+ "attest-data",
  "cfg-if",
  "const-oid 0.9.6",
  "der",
@@ -1044,7 +1025,7 @@ dependencies = [
  "hex",
  "hubpack",
  "p384",
- "rats-corim 0.1.0 (git+https://github.com/oxidecomputer/rats-corim?rev=1493d7f58e189125641d81f03f2dfb5941567c82)",
+ "rats-corim",
  "rsa",
  "serde",
  "serde_with",
@@ -1575,7 +1556,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 [[package]]
 name = "helios-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/helios-rot?rev=020eb50ba6ddc92cf059b35e989da7bd19769749#020eb50ba6ddc92cf059b35e989da7bd19769749"
+source = "git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8#ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1699,7 +1680,7 @@ dependencies = [
 [[package]]
 name = "humility-arch-arm"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/humility?rev=9eb263bf2563dc2c5ae3a1678969774d1d4374b9#9eb263bf2563dc2c5ae3a1678969774d1d4374b9"
+source = "git+https://github.com/oxidecomputer/humility?rev=cfcdf5a266e83648fdce616637c8cda5b92ec501#cfcdf5a266e83648fdce616637c8cda5b92ec501"
 dependencies = [
  "capstone",
  "num-derive",
@@ -1709,7 +1690,7 @@ dependencies = [
 [[package]]
 name = "humility-core"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/humility?rev=9eb263bf2563dc2c5ae3a1678969774d1d4374b9#9eb263bf2563dc2c5ae3a1678969774d1d4374b9"
+source = "git+https://github.com/oxidecomputer/humility?rev=cfcdf5a266e83648fdce616637c8cda5b92ec501#cfcdf5a266e83648fdce616637c8cda5b92ec501"
 dependencies = [
  "addr2line 0.26.1",
  "anyhow",
@@ -1751,7 +1732,7 @@ dependencies = [
 [[package]]
 name = "humility-doppel"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/humility?rev=9eb263bf2563dc2c5ae3a1678969774d1d4374b9#9eb263bf2563dc2c5ae3a1678969774d1d4374b9"
+source = "git+https://github.com/oxidecomputer/humility?rev=cfcdf5a266e83648fdce616637c8cda5b92ec501#cfcdf5a266e83648fdce616637c8cda5b92ec501"
 dependencies = [
  "anyhow",
  "humility-core",
@@ -1762,7 +1743,7 @@ dependencies = [
 [[package]]
 name = "humility-hiffy"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/humility?rev=9eb263bf2563dc2c5ae3a1678969774d1d4374b9#9eb263bf2563dc2c5ae3a1678969774d1d4374b9"
+source = "git+https://github.com/oxidecomputer/humility?rev=cfcdf5a266e83648fdce616637c8cda5b92ec501#cfcdf5a266e83648fdce616637c8cda5b92ec501"
 dependencies = [
  "anyhow",
  "hif",
@@ -1780,7 +1761,7 @@ dependencies = [
 [[package]]
 name = "humility-idol"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/humility?rev=9eb263bf2563dc2c5ae3a1678969774d1d4374b9#9eb263bf2563dc2c5ae3a1678969774d1d4374b9"
+source = "git+https://github.com/oxidecomputer/humility?rev=cfcdf5a266e83648fdce616637c8cda5b92ec501#cfcdf5a266e83648fdce616637c8cda5b92ec501"
 dependencies = [
  "anyhow",
  "hubpack",
@@ -1794,7 +1775,7 @@ dependencies = [
 [[package]]
 name = "humility-log"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/humility?rev=9eb263bf2563dc2c5ae3a1678969774d1d4374b9#9eb263bf2563dc2c5ae3a1678969774d1d4374b9"
+source = "git+https://github.com/oxidecomputer/humility?rev=cfcdf5a266e83648fdce616637c8cda5b92ec501#cfcdf5a266e83648fdce616637c8cda5b92ec501"
 dependencies = [
  "colored",
  "slog",
@@ -1803,7 +1784,7 @@ dependencies = [
 [[package]]
 name = "humility-probes-core"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/humility?rev=9eb263bf2563dc2c5ae3a1678969774d1d4374b9#9eb263bf2563dc2c5ae3a1678969774d1d4374b9"
+source = "git+https://github.com/oxidecomputer/humility?rev=cfcdf5a266e83648fdce616637c8cda5b92ec501#cfcdf5a266e83648fdce616637c8cda5b92ec501"
 dependencies = [
  "anyhow",
  "humility-arch-arm",
@@ -1822,7 +1803,7 @@ dependencies = [
 [[package]]
 name = "humility_load_derive"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/humility?rev=9eb263bf2563dc2c5ae3a1678969774d1d4374b9#9eb263bf2563dc2c5ae3a1678969774d1d4374b9"
+source = "git+https://github.com/oxidecomputer/humility?rev=cfcdf5a266e83648fdce616637c8cda5b92ec501#cfcdf5a266e83648fdce616637c8cda5b92ec501"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2146,9 +2127,9 @@ dependencies = [
 
 [[package]]
 name = "knus"
-version = "3.4.0"
+version = "3.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b6a53d1efe403777ea7ad6dcefb498c2c09f53591c361ca175e2adb050bf95e"
+checksum = "a4b616276a00463fc36da48b3570228822eac465b05c327ca2f6202ea9e198c7"
 dependencies = [
  "base64 0.22.1",
  "chumsky",
@@ -2160,12 +2141,11 @@ dependencies = [
 
 [[package]]
 name = "knus-derive"
-version = "3.4.0"
+version = "3.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "268277f3967db51921dd2eb97256e533d718584e77b7ab1b0b72d1b6103f5a60"
+checksum = "eaf6cb92f80bf46f57e6aad76d0c68e850895076aa3be506617143a18755ce5a"
 dependencies = [
  "heck",
- "proc-macro-error2",
  "proc-macro2",
  "quote",
  "syn 2.0.110",
@@ -2619,7 +2599,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 [[package]]
 name = "os-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/helios-rot?rev=020eb50ba6ddc92cf059b35e989da7bd19769749#020eb50ba6ddc92cf059b35e989da7bd19769749"
+source = "git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8#ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8"
 dependencies = [
  "rustix",
  "thiserror",
@@ -2634,11 +2614,11 @@ checksum = "d211803b9b6b570f68772237e415a029d5a50c65d382910b879fb19d3271f94d"
 [[package]]
 name = "oxide-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=9e2a1c872cf4bfef81f58b2ecb0cfbcd5992871c#9e2a1c872cf4bfef81f58b2ecb0cfbcd5992871c"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=22178824119bfbfddae5dd498334339c660f8a5a#22178824119bfbfddae5dd498334339c660f8a5a"
 dependencies = [
  "anyhow",
  "async-trait",
- "attest-data 0.5.0 (git+https://github.com/oxidecomputer/dice-util?rev=9e2a1c872cf4bfef81f58b2ecb0cfbcd5992871c)",
+ "attest-data",
  "cfg-if",
  "der",
  "ed25519-dalek",
@@ -2816,7 +2796,7 @@ dependencies = [
 [[package]]
 name = "pki-playground"
 version = "0.2.0"
-source = "git+https://github.com/oxidecomputer/pki-playground?rev=e74ca3af405bf805611b0d210dd2515936b79aaf#e74ca3af405bf805611b0d210dd2515936b79aaf"
+source = "git+https://github.com/oxidecomputer/pki-playground?rev=e6db248918b8ae0aea1254114632e718f9204ff2#e6db248918b8ae0aea1254114632e718f9204ff2"
 dependencies = [
  "camino",
  "clap",
@@ -2993,28 +2973,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "proc-macro-error-attr2"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "96de42df36bb9bba5542fe9f1a054b8cc87e172759a1868aa05c1f3acc89dfc5"
-dependencies = [
- "proc-macro2",
- "quote",
-]
-
-[[package]]
-name = "proc-macro-error2"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "11ec05c52be0a07b08061f7dd003e7d7092e0472bc731b4af7bb1ef876109802"
-dependencies = [
- "proc-macro-error-attr2",
- "proc-macro2",
- "quote",
- "syn 2.0.110",
-]
-
-[[package]]
 name = "proc-macro-hack"
 version = "0.5.20+deprecated"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3090,36 +3048,6 @@ dependencies = [
 name = "rats-corim"
 version = "0.1.0"
 source = "git+https://github.com/oxidecomputer/rats-corim?rev=1493d7f58e189125641d81f03f2dfb5941567c82#1493d7f58e189125641d81f03f2dfb5941567c82"
-dependencies = [
- "ciborium",
- "ciborium-io",
- "clap",
- "hex",
- "serde",
- "serde_with",
- "strum 0.26.3",
- "thiserror",
-]
-
-[[package]]
-name = "rats-corim"
-version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/rats-corim?rev=f0d5d5168d3d31487a56df32c676b0c6240bcc6b#f0d5d5168d3d31487a56df32c676b0c6240bcc6b"
-dependencies = [
- "ciborium",
- "ciborium-io",
- "clap",
- "hex",
- "serde",
- "serde_with",
- "strum 0.26.3",
- "thiserror",
-]
-
-[[package]]
-name = "rats-corim"
-version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/rats-corim#f0d5d5168d3d31487a56df32c676b0c6240bcc6b"
 dependencies = [
  "ciborium",
  "ciborium-io",
@@ -4286,7 +4214,7 @@ name = "vm-attest"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "attest-data 0.5.0 (git+https://github.com/oxidecomputer/dice-util?rev=9e2a1c872cf4bfef81f58b2ecb0cfbcd5992871c)",
+ "attest-data",
  "attest-mock",
  "camino",
  "const-oid 0.9.6",
@@ -4297,7 +4225,7 @@ dependencies = [
  "hubpack",
  "oxide-rot",
  "pki-playground",
- "rats-corim 0.1.0 (git+https://github.com/oxidecomputer/rats-corim?rev=f0d5d5168d3d31487a56df32c676b0c6240bcc6b)",
+ "rats-corim",
  "serde",
  "serde_json",
  "serde_with",
