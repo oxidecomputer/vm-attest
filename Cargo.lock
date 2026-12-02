@@ -186,7 +186,7 @@ dependencies = [
 [[package]]
 name = "attest-data"
 version = "0.5.0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=22178824119bfbfddae5dd498334339c660f8a5a#22178824119bfbfddae5dd498334339c660f8a5a"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347#6cc078d2d084dccba3c71f299ec170df07885347"
 dependencies = [
  "const-oid 0.9.6",
  "der",
@@ -205,7 +205,7 @@ dependencies = [
 [[package]]
 name = "attest-mock"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=22178824119bfbfddae5dd498334339c660f8a5a#22178824119bfbfddae5dd498334339c660f8a5a"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347#6cc078d2d084dccba3c71f299ec170df07885347"
 dependencies = [
  "anyhow",
  "attest-data",
@@ -1012,7 +1012,7 @@ dependencies = [
 [[package]]
 name = "dice-verifier"
 version = "0.3.0-pre0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=22178824119bfbfddae5dd498334339c660f8a5a#22178824119bfbfddae5dd498334339c660f8a5a"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347#6cc078d2d084dccba3c71f299ec170df07885347"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2614,7 +2614,7 @@ checksum = "d211803b9b6b570f68772237e415a029d5a50c65d382910b879fb19d3271f94d"
 [[package]]
 name = "oxide-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=22178824119bfbfddae5dd498334339c660f8a5a#22178824119bfbfddae5dd498334339c660f8a5a"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347#6cc078d2d084dccba3c71f299ec170df07885347"
 dependencies = [
  "anyhow",
  "async-trait",
