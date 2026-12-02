@@ -10,8 +10,8 @@ test-data = []
 
 [dependencies]
 # these dependencies both come from the `dice-util` repo and should be pinned to the same git rev.
-attest-data = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347" }
-oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347", default-features = false }
+attest-data = { git = "https://github.com/oxidecomputer/dice-util", rev = "fb090afdd7d153bd32f6bdc79706ef86f132f83e" }
+oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "fb090afdd7d153bd32f6bdc79706ef86f132f83e", default-features = false }
 
 const-oid = { version = "0.9.5", features = ["db"] }
 ed25519-dalek = { version = "2.1", default-features = false }
@@ -28,13 +28,13 @@ x509-cert = "0.2.5"
 
 [build-dependencies]
 anyhow.version = "1.0.104"
-attest-mock = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347", optional = true }
+attest-mock = { git = "https://github.com/oxidecomputer/dice-util", rev = "fb090afdd7d153bd32f6bdc79706ef86f132f83e", optional = true }
 camino = { version = "1.2.3", optional = true }
 pki-playground = { git = "https://github.com/oxidecomputer/pki-playground", rev = "e6db248918b8ae0aea1254114632e718f9204ff2", optional = true }
 rats-corim = { git = "https://github.com/oxidecomputer/rats-corim", rev = "1493d7f58e189125641d81f03f2dfb5941567c82", optional = true }
 
 [dev-dependencies]
-dice-verifier = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347" }
-oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347", default-features = false, features = ["mock"] }
+dice-verifier = { git = "https://github.com/oxidecomputer/dice-util", rev = "fb090afdd7d153bd32f6bdc79706ef86f132f83e" }
+oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "fb090afdd7d153bd32f6bdc79706ef86f132f83e", default-features = false, features = ["mock"] }
 vm-attest = { path = ".", features = ["attest-mock", "camino", "pki-playground", "test-data"] }
 tokio = { version = "1", features = ["full"] }
