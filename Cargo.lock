@@ -114,7 +114,7 @@ dependencies = [
 [[package]]
 name = "attest-data"
 version = "0.5.0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347#6cc078d2d084dccba3c71f299ec170df07885347"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=fb090afdd7d153bd32f6bdc79706ef86f132f83e#fb090afdd7d153bd32f6bdc79706ef86f132f83e"
 dependencies = [
  "const-oid",
  "der",
@@ -133,7 +133,7 @@ dependencies = [
 [[package]]
 name = "attest-mock"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347#6cc078d2d084dccba3c71f299ec170df07885347"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=fb090afdd7d153bd32f6bdc79706ef86f132f83e#fb090afdd7d153bd32f6bdc79706ef86f132f83e"
 dependencies = [
  "anyhow",
  "attest-data",
@@ -495,7 +495,7 @@ dependencies = [
 [[package]]
 name = "dice-verifier"
 version = "0.3.0-pre0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347#6cc078d2d084dccba3c71f299ec170df07885347"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=fb090afdd7d153bd32f6bdc79706ef86f132f83e#fb090afdd7d153bd32f6bdc79706ef86f132f83e"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -759,7 +759,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 [[package]]
 name = "helios-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8#ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8"
+source = "git+https://github.com/oxidecomputer/helios-rot?rev=569ec783164c40cbe3873333f127a31e4e83611d#569ec783164c40cbe3873333f127a31e4e83611d"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -770,6 +770,7 @@ dependencies = [
  "p384",
  "serde",
  "serde_with",
+ "slog",
  "thiserror",
  "tokio",
  "x509-cert",
@@ -1115,7 +1116,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 [[package]]
 name = "os-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8#ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8"
+source = "git+https://github.com/oxidecomputer/helios-rot?rev=569ec783164c40cbe3873333f127a31e4e83611d#569ec783164c40cbe3873333f127a31e4e83611d"
 dependencies = [
  "rustix",
  "thiserror",
@@ -1130,7 +1131,7 @@ checksum = "d211803b9b6b570f68772237e415a029d5a50c65d382910b879fb19d3271f94d"
 [[package]]
 name = "oxide-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347#6cc078d2d084dccba3c71f299ec170df07885347"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=fb090afdd7d153bd32f6bdc79706ef86f132f83e#fb090afdd7d153bd32f6bdc79706ef86f132f83e"
 dependencies = [
  "anyhow",
  "async-trait",
