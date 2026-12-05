@@ -3,14 +3,14 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 use attest_data::AttestDataError as OxAttestDataError;
+use helios_rot::{DynHeliosRot, HeliosRot};
 use hubpack::SerializedSize;
 use oxide_rot::{Attestation as OxAttestation, Log, OxideRot, OxideRotError};
 use sha2::{Digest, Sha256};
 use x509_cert::der::Encode;
 
 use crate::{
-    MeasurementLog, QualifyingData, RotType, VmInstanceAttestation,
-    VmInstanceConf,
+    QualifyingData, VmInstanceAttester, VmInstanceConf, types_v1, types_v2,
 };
 
 /// Errors returned when trying to sign an attestation
@@ -33,7 +33,8 @@ pub enum VmInstanceRotError {
 /// This type represents the `propolis` process that backs a VM. This type has
 /// an interface similar to the `vm_attest::VmInstanceAttester` but we require
 pub struct VmInstanceRot {
-    oxattest_mock: Box<dyn OxideRot + Send + Sync>,
+    helios_rot: Box<dyn DynHeliosRot>,
+    oxide_rot: Box<dyn OxideRot + Send + Sync>,
 }
 
 impl VmInstanceRot {
@@ -41,10 +42,20 @@ impl VmInstanceRot {
     /// implementing the oxide_rot::Attest is provided to the constructor.
     /// This type connects the `VmInstanceRot` to the oxide platform rot, or
     /// possibly a mock implementation thereof.
-    pub fn new(oxattest_mock: Box<dyn OxideRot + Send + Sync>) -> Self {
-        Self { oxattest_mock }
+    pub fn new(
+        helios_rot: Box<dyn DynHeliosRot>,
+        oxide_rot: Box<dyn OxideRot + Send + Sync>,
+    ) -> Self {
+        Self {
+            helios_rot,
+            oxide_rot,
+        }
     }
+}
 
+#[async_trait::async_trait]
+impl VmInstanceAttester for VmInstanceRot {
+    type Error = VmInstanceRotError;
     /// Acting as the VmInstanceRot `propolis` receives:
     /// - qualifying data from the caller
     /// - a `VmInstanceConf` structure describing the Vm being executed
@@ -54,11 +65,13 @@ impl VmInstanceRot {
     /// attestation from the platform rot is then combined with all data
     /// required to verify it in a `VmInstanceAttestation` and returned to the
     /// caller.
-    pub async fn attest(
+    async fn attest(
         &self,
         instance_conf: &VmInstanceConf,
         qualifying_data: &QualifyingData,
-    ) -> Result<VmInstanceAttestation, VmInstanceRotError> {
+    ) -> Result<types_v1::VmInstanceAttestation, Self::Error> {
+        use types_v1::{MeasurementLog, RotType};
+
         let instance_conf =
             serde_json::to_string(instance_conf)?.as_bytes().to_vec();
 
@@ -73,7 +86,7 @@ impl VmInstanceRot {
         let qdata = oxide_rot::QualifyingData::Q32(attest_data::Array(
             msg.finalize().into(),
         ));
-        let attest = self.oxattest_mock.attest(&qdata).await?;
+        let attest = self.oxide_rot.attest(&qdata).await?;
 
         // serialize the attestation back to hubpack
         // TODO: this should be a JSON encoding
@@ -83,7 +96,7 @@ impl VmInstanceRot {
         attestation.truncate(len);
 
         // collect logs
-        let oxide_log = self.oxattest_mock.get_measurement_log().await?;
+        let oxide_log = self.oxide_rot.get_measurement_log().await?;
 
         let mut data = vec![0u8; Log::MAX_SIZE];
         let len = hubpack::serialize(&mut data, &oxide_log)
@@ -100,16 +113,149 @@ impl VmInstanceRot {
         });
 
         // get cert chain
-        let ox_cert_chain = self.oxattest_mock.get_certificates().await?;
+        let ox_cert_chain = self.oxide_rot.get_certificates().await?;
 
         let mut cert_chain = Vec::new();
         for cert in ox_cert_chain {
             cert_chain.push(cert.to_der()?);
         }
 
-        Ok(VmInstanceAttestation {
+        Ok(types_v1::VmInstanceAttestation {
             attestation,
             cert_chain,
+            measurement_logs,
+        })
+    }
+
+    async fn attest2(
+        &self,
+        instance_conf: &VmInstanceConf,
+        qualifying_data: &QualifyingData,
+    ) -> Result<types_v2::VmInstanceAttestation, Self::Error> {
+        use sha2::digest::{OutputSizeUser, typenum::Unsigned};
+        use x509_cert::der::{EncodePem, pem::LineEnding};
+
+        const SHA256_LEN: usize = <Sha256 as OutputSizeUser>::OutputSize::USIZE;
+
+        // containers that map to fields of same name in
+        // `types_v2::VmInstanceAttestation`
+        let mut cert_chains = Vec::new();
+        let mut attestations = Vec::new();
+        let mut measurement_logs = Vec::new();
+
+        let instance_conf =
+            serde_json::to_string(instance_conf)?.as_bytes().to_vec();
+
+        // Roll the VM config data (UUID & rootfs digest) into a digest with
+        // the qualifying data provided by the VM instance.
+        let mut msg = Sha256::new();
+        msg.update(&instance_conf);
+        msg.update(qualifying_data);
+
+        measurement_logs.push(types_v2::MeasurementLog {
+            rot: types_v2::RotType::Instance,
+            data: instance_conf,
+        });
+
+        let res = self.helios_rot.get_certificates().await;
+        let qdata = if let Ok(cert_chain) = res {
+            // the QualifyingData that we bind to the attestation from the
+            // Helios RoT is `sha256(instance_conf | qdata)` where `qdata` is
+            // provided by the VM instance / caller.
+            // Clone the sha256 state so we can add We'll need instance of this `Sha256` type
+            let msg_helios = msg.clone();
+            let mut qdata: [u8; 48] = [0; 48];
+            qdata[..SHA256_LEN]
+                .copy_from_slice(msg_helios.finalize().as_slice());
+            let qdata =
+                helios_rot::QualifyingData::Q48(helios_rot::Array(qdata));
+
+            // get an attestation before we do anything w/ the cert chain.
+            // This may fail, and if it does we just return the current qdata
+            // for use w/ the oxide rot
+            let res = self.helios_rot.attest(&qdata).await;
+            if let Ok(attestation) = res {
+                // we've got both the cert chain & the attestation
+                // so we can safely add the cert chain to the collection
+                // returned
+                let mut data = Vec::new();
+                for cert in cert_chain {
+                    data.push(cert.to_pem(LineEnding::LF)?);
+                }
+                cert_chains.push(types_v2::CertChain {
+                    rot: types_v2::RotType::Helios,
+                    data,
+                });
+
+                // the HeliosRot only supports a single signing algorithm
+                let helios_rot::Attestation::P384(attestation) = attestation;
+
+                // "bind" the attestation from the helios rot to an attestation
+                // from the oxide rot by including it in the `QualifyingData` we
+                // pass to it
+                msg.update(attestation.as_ref());
+
+                attestations.push(types_v2::Attestation {
+                    rot: types_v2::RotType::Helios,
+                    data: attestation.as_ref().to_vec(),
+                });
+
+                // generate new oxide_rot::QualifyingData
+                oxide_rot::QualifyingData::Q32(attest_data::Array(
+                    msg.finalize().into(),
+                ))
+            } else {
+                oxide_rot::QualifyingData::Q32(attest_data::Array(
+                    msg.finalize().into(),
+                ))
+            }
+        } else {
+            // erorr talking to helios_rot, assume one isn't present
+            oxide_rot::QualifyingData::Q32(attest_data::Array(
+                msg.finalize().into(),
+            ))
+        };
+
+        let attest = self.oxide_rot.attest(&qdata).await?;
+
+        // serialize the attestation back to hubpack
+        // TODO: this should be a JSON encoding
+        let mut attestation = vec![0u8; OxAttestation::MAX_SIZE];
+        let len = hubpack::serialize(&mut attestation, &attest)
+            .map_err(|_| VmInstanceRotError::Serialize)?;
+        attestation.truncate(len);
+
+        attestations.push(types_v2::Attestation {
+            rot: types_v2::RotType::Oxide,
+            data: attestation.to_vec(),
+        });
+
+        // collect logs from Oxide RoT
+        let oxide_log = self.oxide_rot.get_measurement_log().await?;
+
+        let mut data = vec![0u8; Log::MAX_SIZE];
+        let len = hubpack::serialize(&mut data, &oxide_log)
+            .map_err(|_| VmInstanceRotError::Serialize)?;
+        data.truncate(len);
+
+        measurement_logs.push(types_v2::MeasurementLog {
+            rot: types_v2::RotType::Oxide,
+            data,
+        });
+
+        // collect certs from Oxide RoT
+        let mut data = Vec::new();
+        for cert in self.oxide_rot.get_certificates().await? {
+            data.push(cert.to_pem(LineEnding::LF)?);
+        }
+        cert_chains.push(types_v2::CertChain {
+            rot: types_v2::RotType::Oxide,
+            data,
+        });
+
+        Ok(types_v2::VmInstanceAttestation {
+            attestations,
+            cert_chains,
             measurement_logs,
         })
     }
