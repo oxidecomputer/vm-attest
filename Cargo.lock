@@ -504,7 +504,7 @@ dependencies = [
  "const-oid",
  "der",
  "ed25519-dalek",
- "helios-rot",
+ "helios-rot 0.1.0 (git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8)",
  "hex",
  "hubpack",
  "p384",
@@ -766,7 +766,26 @@ dependencies = [
  "cfg-if",
  "der",
  "getrandom 0.4.3",
- "os-rot",
+ "os-rot 0.1.0 (git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8)",
+ "p384",
+ "serde",
+ "serde_with",
+ "thiserror",
+ "tokio",
+ "x509-cert",
+]
+
+[[package]]
+name = "helios-rot"
+version = "0.1.0"
+source = "git+https://github.com/oxidecomputer/helios-rot?rev=e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb#e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "cfg-if",
+ "der",
+ "getrandom 0.4.3",
+ "os-rot 0.1.0 (git+https://github.com/oxidecomputer/helios-rot?rev=e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb)",
  "p384",
  "serde",
  "serde_with",
@@ -780,6 +799,9 @@ name = "hex"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "hkdf"
@@ -1116,6 +1138,15 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 name = "os-rot"
 version = "0.1.0"
 source = "git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8#ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8"
+dependencies = [
+ "rustix",
+ "thiserror",
+]
+
+[[package]]
+name = "os-rot"
+version = "0.1.0"
+source = "git+https://github.com/oxidecomputer/helios-rot?rev=e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb#e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb"
 dependencies = [
  "rustix",
  "thiserror",
@@ -2005,6 +2036,7 @@ name = "vm-attest"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "async-trait",
  "attest-data",
  "attest-mock",
  "camino",
@@ -2012,6 +2044,7 @@ dependencies = [
  "dice-verifier",
  "ed25519-dalek",
  "getrandom 0.3.4",
+ "helios-rot 0.1.0 (git+https://github.com/oxidecomputer/helios-rot?rev=e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb)",
  "hex",
  "hubpack",
  "oxide-rot",
