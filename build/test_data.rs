@@ -120,6 +120,7 @@ pub fn generate() -> Result<()> {
     write_path_to_conf(&config_out, &out, "CORIM").context(
         "write variable w/ path to reference integrity measurements",
     )?;
+    out.pop();
     test_data.pop();
 
     // record the path to the log used by the mock VmInstanceRot
@@ -127,6 +128,47 @@ pub fn generate() -> Result<()> {
     write_path_to_conf(&config_out, &test_data, "VM_INSTANCE_CFG").context(
         "write variable w/ path to data attested by the InstanceRoT",
     )?;
+    test_data.pop();
+
+    // Helios RoT stuff
+    // kdl for helios RoT PKI
+    test_data.push("helios-rot-pki.kdl");
+    let tmp = Utf8PathBuf::try_from(test_data.clone())
+        .context("limit path to UTF8 character set for pki-playground")?;
+    let doc = config::load_and_validate(&tmp).map_err(|e| {
+        anyhow!(
+            "Load pki-playground config from \"{}\" failed: {e:?}",
+            test_data.display()
+        )
+    })?;
+    test_data.pop();
+
+    // generate keys & record the path to `alias` key for the tests mocking an
+    // attestation signer
+    doc.write_key_pairs(&out, OutputFileExistsBehavior::Skip)
+        .map_err(|e| anyhow!("writing key pairs failed: {e:?}"))?;
+    out.push("dpe-tcb-0-20b87885cc8c321f.key.pem");
+    write_path_to_conf(&config_out, &out, "HELIOS_ATTESTATION_SIGNER")
+        .context("write variable w/ path to attestation signing key")?;
+    out.pop();
+
+    // generate certs & record the path to the PKI root cert for tests that
+    // validate the cert chain
+    doc.write_certificates(&out, OutputFileExistsBehavior::Skip)
+        .map_err(|e| anyhow!("writing certificates failed: {e:?}"))?;
+    out.push("amd-root-ca-r4.cert.pem");
+    write_path_to_conf(&config_out, &out, "HELIOS_PKI_ROOT")
+        .context("write PKI_ROOT const str to config.rs")?;
+    out.pop();
+
+    // generate cert chains & record the path to the attestation signer cert
+    // chain
+    doc.write_certificate_lists(&out, OutputFileExistsBehavior::Skip)
+        .map_err(|e| anyhow!("writing certificate lists failed: {e:?}"))?;
+    out.push("helios-rot.certlist.pem");
+    write_path_to_conf(&config_out, &out, "HELIOS_SIGNER_PKIPATH")
+        .context("write variable w/ path to attestation signing key")?;
+    out.pop();
 
     Ok(())
 }

@@ -13,10 +13,12 @@ test-data = []
 attest-data = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347" }
 oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347", default-features = false }
 
+helios-rot = { git = "https://github.com/oxidecomputer/helios-rot", rev = "e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb" }
+async-trait = "0.1.89"
 const-oid = { version = "0.9.5", features = ["db"] }
 ed25519-dalek = { version = "2.1", default-features = false }
 getrandom = { version = "0.3.4", features = ["std"] }
-hex = "0.4.3"
+hex = { version = "0.4.3", features = ["serde"] }
 hubpack = "0.1.2"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
