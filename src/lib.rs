@@ -14,8 +14,8 @@ use uuid::Uuid;
 mod rot;
 pub use rot::{VmInstanceRot, VmInstanceRotError};
 
-mod types_v1;
-mod types_v2;
+pub mod types_v1;
+pub mod types_v2;
 
 const SHA256_DIGEST_LENGTH: usize =
     <Sha256 as OutputSizeUser>::OutputSize::USIZE;
