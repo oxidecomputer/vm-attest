@@ -9,9 +9,7 @@ use oxide_rot::{Attestation as OxAttestation, Log, OxideRot, OxideRotError};
 use sha2::{Digest, Sha256};
 use x509_cert::der::Encode;
 
-use crate::{
-    QualifyingData, VmInstanceAttester, VmInstanceConf, types_v1, types_v2,
-};
+use crate::{QualifyingData, VmInstanceConf, types_v1, types_v2};
 
 /// Errors returned when trying to sign an attestation
 #[derive(Debug, thiserror::Error)]
@@ -30,8 +28,9 @@ pub enum VmInstanceRotError {
     VmInstanceMocData(#[from] serde_json::Error),
 }
 
-/// This type represents the `propolis` process that backs a VM. This type has
-/// an interface similar to the `vm_attest::VmInstanceAttester` but we require
+/// The `VmInstanceRot` encapsulates the functionality required by the host /
+/// server / `propolis` side of the attestation `vsock`. There's a 1:1
+/// correspondence to the variants in `vm_attest::Request`
 pub struct VmInstanceRot {
     helios_rot: Box<dyn DynHeliosRot>,
     oxide_rot: Box<dyn OxideRot + Send + Sync>,
@@ -51,11 +50,7 @@ impl VmInstanceRot {
             oxide_rot,
         }
     }
-}
 
-#[async_trait::async_trait]
-impl VmInstanceAttester for VmInstanceRot {
-    type Error = VmInstanceRotError;
     /// Acting as the VmInstanceRot `propolis` receives:
     /// - qualifying data from the caller
     /// - a `VmInstanceConf` structure describing the Vm being executed
@@ -65,11 +60,12 @@ impl VmInstanceAttester for VmInstanceRot {
     /// attestation from the platform rot is then combined with all data
     /// required to verify it in a `VmInstanceAttestation` and returned to the
     /// caller.
-    async fn attest(
+    #[allow(unused)]
+    pub async fn attest(
         &self,
         instance_conf: &VmInstanceConf,
         qualifying_data: &QualifyingData,
-    ) -> Result<types_v1::VmInstanceAttestation, Self::Error> {
+    ) -> Result<types_v1::VmInstanceAttestation, VmInstanceRotError> {
         use types_v1::{MeasurementLog, RotType};
 
         let instance_conf =
@@ -127,11 +123,12 @@ impl VmInstanceAttester for VmInstanceRot {
         })
     }
 
-    async fn attest2(
+    #[allow(unused)]
+    pub async fn attest2(
         &self,
         instance_conf: &VmInstanceConf,
         qualifying_data: &QualifyingData,
-    ) -> Result<types_v2::VmInstanceAttestation, Self::Error> {
+    ) -> Result<types_v2::VmInstanceAttestation, VmInstanceRotError> {
         use sha2::digest::{OutputSizeUser, typenum::Unsigned};
         use x509_cert::der::{EncodePem, pem::LineEnding};
 
