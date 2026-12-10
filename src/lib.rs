@@ -136,6 +136,9 @@ pub enum Response {
 /// Instance RoT
 ///
 /// NOTE: allow duoble must_use to keep newer compilers / clippy happy
+/// NOTE: this trait serves no real purpose: the `VmInstanceRot` is the wraps
+/// up all of the functionality we expect of this RoT & we get the flexibility
+/// that we need from the various impls of the `HeliosRot` & `OxideRot` traits
 #[allow(clippy::double_must_use)]
 #[async_trait::async_trait]
 pub trait VmInstanceAttester {

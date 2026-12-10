@@ -30,8 +30,9 @@ pub enum VmInstanceRotError {
     VmInstanceMocData(#[from] serde_json::Error),
 }
 
-/// This type represents the `propolis` process that backs a VM. This type has
-/// an interface similar to the `vm_attest::VmInstanceAttester` but we require
+/// The `VmInstanceRot` encapsulates the functionality required by the host /
+/// server / `propolis` side of the attestation `vsock`. There's a 1:1
+/// correspondence to the variants in `vm_attest::Request`
 pub struct VmInstanceRot {
     helios_rot: Box<dyn DynHeliosRot>,
     oxide_rot: Box<dyn OxideRot + Send + Sync>,
