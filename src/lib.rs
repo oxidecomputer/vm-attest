@@ -8,7 +8,7 @@ use sha2::{
     Sha256,
     digest::{core_api::OutputSizeUser, typenum::Unsigned},
 };
-use std::{error, fmt, str};
+use std::str;
 use uuid::Uuid;
 
 mod rot;
@@ -130,33 +130,6 @@ pub enum Response {
     Attest(types_v1::VmInstanceAttestation),
     Attest2(types_v2::VmInstanceAttestation),
     Error(String),
-}
-
-/// An interface for obtaining attestations and supporting data from the VM
-/// Instance RoT
-///
-/// NOTE: allow duoble must_use to keep newer compilers / clippy happy
-/// NOTE: this trait serves no real purpose: the `VmInstanceRot` is the wraps
-/// up all of the functionality we expect of this RoT & we get the flexibility
-/// that we need from the various impls of the `HeliosRot` & `OxideRot` traits
-#[allow(clippy::double_must_use)]
-#[async_trait::async_trait]
-pub trait VmInstanceAttester {
-    type Error: error::Error + fmt::Debug;
-
-    /// Get an attestation from each of the RoTs resident on the host platform
-    /// qualified by the provided `QualifyingData`.
-    async fn attest(
-        &self,
-        instance_conf: &VmInstanceConf,
-        qualifying_data: &QualifyingData,
-    ) -> Result<types_v1::VmInstanceAttestation, Self::Error>;
-
-    async fn attest2(
-        &self,
-        instance_conf: &VmInstanceConf,
-        qualifying_data: &QualifyingData,
-    ) -> Result<types_v2::VmInstanceAttestation, Self::Error>;
 }
 
 #[cfg(test)]
