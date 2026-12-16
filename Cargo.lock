@@ -131,12 +131,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "attest-data"
+version = "0.5.0"
+source = "git+https://github.com/oxidecomputer/dice-util?rev=d081312e1802fc546f321de3bd81a83dd81be3bb#d081312e1802fc546f321de3bd81a83dd81be3bb"
+dependencies = [
+ "const-oid",
+ "der",
+ "getrandom 0.4.3",
+ "hex",
+ "hubpack",
+ "rats-corim",
+ "salty",
+ "serde",
+ "serde_with",
+ "sha3",
+ "static_assertions",
+ "thiserror",
+]
+
+[[package]]
 name = "attest-mock"
 version = "0.1.0"
 source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347#6cc078d2d084dccba3c71f299ec170df07885347"
 dependencies = [
  "anyhow",
- "attest-data",
+ "attest-data 0.5.0 (git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347)",
  "clap",
  "hex",
  "hubpack",
@@ -499,7 +518,7 @@ source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c
 dependencies = [
  "anyhow",
  "async-trait",
- "attest-data",
+ "attest-data 0.5.0 (git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347)",
  "cfg-if",
  "const-oid",
  "der",
@@ -1165,7 +1184,7 @@ source = "git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c
 dependencies = [
  "anyhow",
  "async-trait",
- "attest-data",
+ "attest-data 0.5.0 (git+https://github.com/oxidecomputer/dice-util?rev=6cc078d2d084dccba3c71f299ec170df07885347)",
  "cfg-if",
  "der",
  "ed25519-dalek",
@@ -2037,7 +2056,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "async-trait",
- "attest-data",
+ "attest-data 0.5.0 (git+https://github.com/oxidecomputer/dice-util?rev=d081312e1802fc546f321de3bd81a83dd81be3bb)",
  "attest-mock",
  "camino",
  "const-oid",

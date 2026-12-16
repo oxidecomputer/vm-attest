@@ -10,7 +10,7 @@ test-data = []
 
 [dependencies]
 # these dependencies both come from the `dice-util` repo and should be pinned to the same git rev.
-attest-data = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347" }
+attest-data = { git = "https://github.com/oxidecomputer/dice-util", rev = "d081312e1802fc546f321de3bd81a83dd81be3bb" }
 oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347", default-features = false }
 
 helios-rot = { git = "https://github.com/oxidecomputer/helios-rot", rev = "e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb" }
