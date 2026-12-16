@@ -11,7 +11,7 @@ test-data = []
 [dependencies]
 # these dependencies both come from the `dice-util` repo and should be pinned to the same git rev.
 attest-data = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347" }
-oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347", default-features = false }
+oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "d081312e1802fc546f321de3bd81a83dd81be3bb", default-features = false }
 
 helios-rot = { git = "https://github.com/oxidecomputer/helios-rot", rev = "e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb" }
 async-trait = "0.1.89"
@@ -37,6 +37,6 @@ rats-corim = { git = "https://github.com/oxidecomputer/rats-corim", rev = "1493d
 
 [dev-dependencies]
 dice-verifier = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347" }
-oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347", default-features = false, features = ["mock"] }
+oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "d081312e1802fc546f321de3bd81a83dd81be3bb", default-features = false, features = ["mock"] }
 vm-attest = { path = ".", features = ["attest-mock", "camino", "pki-playground", "test-data"] }
 tokio = { version = "1", features = ["full"] }
