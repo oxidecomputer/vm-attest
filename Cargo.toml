@@ -36,7 +36,7 @@ pki-playground = { git = "https://github.com/oxidecomputer/pki-playground", rev 
 rats-corim = { git = "https://github.com/oxidecomputer/rats-corim", rev = "1493d7f58e189125641d81f03f2dfb5941567c82", optional = true }
 
 [dev-dependencies]
-dice-verifier = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347" }
+dice-verifier = { git = "https://github.com/oxidecomputer/dice-util", rev = "d081312e1802fc546f321de3bd81a83dd81be3bb" }
 oxide-rot = { git = "https://github.com/oxidecomputer/dice-util", rev = "6cc078d2d084dccba3c71f299ec170df07885347", default-features = false, features = ["mock"] }
 vm-attest = { path = ".", features = ["attest-mock", "camino", "pki-playground", "test-data"] }
 tokio = { version = "1", features = ["full"] }
