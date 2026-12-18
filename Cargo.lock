@@ -759,17 +759,18 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 [[package]]
 name = "helios-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8#ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8"
+source = "git+https://github.com/oxidecomputer/helios-rot?rev=841ed5974e79c99146dd43da86e3a71013f8c771#841ed5974e79c99146dd43da86e3a71013f8c771"
 dependencies = [
  "anyhow",
  "async-trait",
  "cfg-if",
  "der",
  "getrandom 0.4.3",
- "os-rot 0.1.0 (git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8)",
+ "os-rot 0.1.0 (git+https://github.com/oxidecomputer/helios-rot?rev=841ed5974e79c99146dd43da86e3a71013f8c771)",
  "p384",
  "serde",
  "serde_with",
+ "slog",
  "thiserror",
  "tokio",
  "x509-cert",
@@ -778,14 +779,14 @@ dependencies = [
 [[package]]
 name = "helios-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/helios-rot?rev=e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb#e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb"
+source = "git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8#ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8"
 dependencies = [
  "anyhow",
  "async-trait",
  "cfg-if",
  "der",
  "getrandom 0.4.3",
- "os-rot 0.1.0 (git+https://github.com/oxidecomputer/helios-rot?rev=e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb)",
+ "os-rot 0.1.0 (git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8)",
  "p384",
  "serde",
  "serde_with",
@@ -1137,7 +1138,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 [[package]]
 name = "os-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8#ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8"
+source = "git+https://github.com/oxidecomputer/helios-rot?rev=841ed5974e79c99146dd43da86e3a71013f8c771#841ed5974e79c99146dd43da86e3a71013f8c771"
 dependencies = [
  "rustix",
  "thiserror",
@@ -1146,7 +1147,7 @@ dependencies = [
 [[package]]
 name = "os-rot"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/helios-rot?rev=e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb#e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb"
+source = "git+https://github.com/oxidecomputer/helios-rot?rev=ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8#ceb9fa57ae71abdf93bb2da87dd3d67dbe5fa7f8"
 dependencies = [
  "rustix",
  "thiserror",
@@ -2044,7 +2045,7 @@ dependencies = [
  "dice-verifier",
  "ed25519-dalek",
  "getrandom 0.3.4",
- "helios-rot 0.1.0 (git+https://github.com/oxidecomputer/helios-rot?rev=e4edd50ac33c12072cc8548b4d5bb7f3a0d3ebcb)",
+ "helios-rot 0.1.0 (git+https://github.com/oxidecomputer/helios-rot?rev=841ed5974e79c99146dd43da86e3a71013f8c771)",
  "hex",
  "hubpack",
  "oxide-rot",
